@@ -1,0 +1,99 @@
+/* src/app.css — только для хедера */
+
+.header {
+ display: flex;
+ justify-content: space-between;
+ align-items: center;
+ padding: 1rem 2rem;
+ background: #ffffff;
+ box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+ border-bottom: 1px solid #eaeaea;
+}
+
+.logo h1 {
+ margin: 0;
+ font-size: 1.8rem;
+ color: #2563eb;
+}
+
+.logo-link {
+ background: none;
+ border: none;
+ cursor: pointer;
+ padding: 0;
+}
+
+/* === Контейнер кнопок — строго в строку === */
+.nav-buttons {
+ display: flex;
+ flex-direction: row;     /* Явно задаём строку */
+ align-items: center;     /* По центру */
+ gap: 12px;               /* Отступы между кнопками */
+ flex-wrap: nowrap;       /* Запрещаем перенос */
+}
+
+/* === Информация о пользователе === */
+.user-info {
+ font-size: 1rem;
+ color: #374151;
+ display: flex;
+ align-items: center;
+ gap: 6px;
+ white-space: nowrap;
+}
+
+/* === Кнопки — узкие, не растягиваются === */
+.btn {
+ /* Убираем растягивание */
+ width: auto;             /* Не на всю ширину */
+ flex: none;              /* Не растёт и не сжимается */
+
+ padding: 0.6rem 1.2rem;
+ border: none;
+ border-radius: 8px;
+ font-size: 1rem;
+ font-weight: 500;
+ cursor: pointer;
+ transition: all 0.2s ease;
+ text-decoration: none;
+ display: inline-flex;    /* Безопасный дисплей */
+ align-items: center;
+ gap: 6px;
+ box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.btn:hover {
+ transform: translateY(-1px);
+ box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.btn-primary {
+ background: #2563eb;
+ color: white;
+}
+
+.btn-primary:hover {
+ background: #1d4ed8;
+}
+
+.btn-secondary {
+ background: #f3f4f6;
+ color: #374151;
+ border: 1px solid #d1d5db;
+}
+
+.btn-secondary:hover {
+ background: #e5e7eb;
+}
+
+.btn-logout {
+ background: #dc2626;
+ color: white;
+}
+
+.btn-logout:hover {
+ background: #b91c1c;
+}
+
+/* === Остальное === */
+

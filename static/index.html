@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>🎓 Платформа задач</title>
+  <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 40px; background: #f8f9fa; }
+    .task { border: 1px solid #ddd; padding: 15px; margin: 10px 0; border-radius: 8px; }
+    input, button { padding: 10px; margin: 5px; }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+  <script type="text/babel">
+    const { useState, useEffect } = React;
+    function App() {
+      const user, setUser = useState(null);
+      const tasks, setTasks = useState();
+
+      useEffect(() => {
+        fetch('/api/tasks')
+          .then(r => r.json())
+          .then(data => setTasks(data.tasks || ));
+      }, );
+
+      const handleLogin = (e) => {
+        e.preventDefault();
+        const fd = new FormData(e.target);
+        fetch('/login', { method: 'POST', body: fd })
+          .then(r => r.json())
+          .then(data => {
+            if (data.success) window.location.reload();
+            else alert('Ошибка: ' + data.error);
+          });
+      };
+
+      return (
+        <div>
+          <h1>🎓 Платформа задач</h1>
+          {user ? (
+            <p>Привет, {user}!</p>
+          ) : (
+            <form onSubmit={handleLogin}>
+              <input name="username" placeholder="Логин" defaultValue="admin" />
+              <input name="password" type="password" placeholder="Пароль" defaultValue="admin" />
+              <button type="submit">Войти</button>
+            </form>
+          )}
+          <h2>📚 Задачи</h2>
+          {tasks?.map(t => (
+            <div className="task" key={t.id}>
+              <strong>{t.title}</strong>
+              <p>{t.description}</p>
+              <a href={`/task/${t.id}`}>Решить</a>
+            </div>
+          ))}
+        </div>
+      );
+    }
+    ReactDOM.render(<App />, document.getElementById('root'));
+  </script>
+</body>
+</html>
